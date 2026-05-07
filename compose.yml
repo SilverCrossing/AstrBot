@@ -12,6 +12,10 @@ services:
       # - "6196:6196" # 可选, QQ 官方接口 Webhook 端口
     environment:
       - TZ=Asia/Shanghai
+      - HTTP_PROXY=http://host.docker.internal:7890
+      - HTTPS_PROXY=http://host.docker.internal:7890
+      - ALL_PROXY=http://host.docker.internal:7890
+      - NO_PROXY=localhost,127.0.0.1
     volumes:
       - ./data:/AstrBot/data
       # - /etc/timezone:/etc/timezone:ro
